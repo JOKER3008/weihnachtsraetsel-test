@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Das Geheimnis der Weihnachtskugel</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #10251d;
+    color: white;
+    text-align: center;
+    padding: 24px 16px;
+  }
+  .karte {
+    max-width: 480px;
+    margin: 30px auto;
+    padding: 25px 20px;
+    background: #1d3b2e;
+    border-radius: 18px;
+    box-shadow: 0 4px 18px #0005;
+  }
+  h1 { color: #f5d477; }
+  input {
+    width: 90%;
+    max-width: 320px;
+    padding: 14px;
+    font-size: 18px;
+    border: 0;
+    border-radius: 9px;
+    margin: 12px 0;
+    box-sizing: border-box;
+  }
+  button {
+    background: #d7a93e;
+    color: #17251c;
+    border: 0;
+    border-radius: 9px;
+    padding: 14px 24px;
+    font-size: 17px;
+    font-weight: bold;
+  }
+  #meldung { min-height: 48px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="karte">
+  <h1>🎄 Das Geheimnis der verschwundenen Weihnachtskugel</h1>
+  <p>Eine geheimnisvolle Weihnachtskugel ist verschwunden!
+  Löse die drei Rätsel, um ihr Geheimnis zu entdecken.</p>
+
+  <h2 id="titel">Rätsel 1 von 3</h2>
+  <p id="frage">Ich bin grün, habe viele Zweige und werde zu Weihnachten geschmückt. Was bin ich?</p>
+
+  <input id="antwort" type="text" placeholder="Deine Antwort">
+  <br>
+  <button onclick="pruefen()">Antwort prüfen</button>
+  <p id="meldung" aria-live="polite"></p>
+</div>
+
+<script>
+const raetsel = [
+  {
+    frage: "Ich bin grün, habe viele Zweige und werde zu Weihnachten geschmückt. Was bin ich?",
+    antwort: "tanne"
+  },
+  {
+    frage: "Ich bin rund, glänze am Weihnachtsbaum und bin oft aus Glas. Was bin ich?",
+    antwort: "kugel"
+  },
+  {
+    frage: "Ich sitze oft ganz oben auf dem Weihnachtsbaum und leuchte. Was bin ich?",
+    antwort: "stern"
+  }
+];
+
+let aktuell = 0;
+
+function pruefen() {
+  const feld = document.getElementById("antwort");
+  const eingabe = feld.value.trim().toLocaleLowerCase("de");
+  const richtig = raetsel[aktuell].antwort;
+  const meldung = document.getElementById("meldung");
+
+  if (!eingabe) {
+    meldung.textContent = "Bitte gib zuerst eine Antwort ein.";
+    return;
+  }
+
+  if (eingabe === richtig) {
+    aktuell++;
+    feld.value = "";
+
+    if (aktuell === raetsel.length) {
+      document.querySelector(".karte").innerHTML =
+        "<h1>🎁 Geschafft!</h1>" +
+        "<p>Du hast alle drei Rätsel gelöst!</p>" +
+        "<p>Die verschwundene Weihnachtskugel ist wieder da!</p>" +
+        "<p>Frohe Weihnachten! 🎄✨</p>";
+    } else {
+      document.getElementById("titel").textContent =
+        "Rätsel " + (aktuell + 1) + " von 3";
+      document.getElementById("frage").textContent =
+        raetsel[aktuell].frage;
+      meldung.textContent = "Richtig! Sehr gut! 🎉 Hier kommt das nächste Rätsel.";
+    }
+  } else {
+    meldung.textContent = "Das ist leider nicht richtig. Versuch es noch einmal! 😊";
+  }
+}
+</script>
+</body>
+</html>
